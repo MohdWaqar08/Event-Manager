@@ -13,3 +13,4 @@ class Event(models.Model):
     description = models.TextField()
     host_name = models.CharField(max_length=100)
 
+
