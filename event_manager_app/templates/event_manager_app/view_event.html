@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Events</title>
+</head>
+<body>
+    
+   {% for e in event %}
+        <h2>{{ e.title }}</h2>
+        <p>Date Created: {{ e.date_of_creation }}</p>
+        <p>Date of Event: {{ e.date_of_event }}</p>
+        <p>Time of Event: {{ e.time_of_event }}</p>
+        <p>Description: {{ e.description }}</p>
+        <p>Host: {{ e.host_name }}</p>
+        <a href="/update-page/{{e.id}}">update</a>
+        <a href="/delete/{{e.id}}">Delete</a>
+        <hr>
+    {% empty %}
+        <p>No events found.</p>
+    {% endfor %}
+
+    <a href="/">Introduction Page</a>
+
+    <a href="/add-page/">Add Page</a>
+
+</body>
+</html>

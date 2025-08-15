@@ -16,29 +16,32 @@ def intro_view(request):
     
     return render(request,'event_manager_app/introduction_page.html')
 
+@login_required(login_url="/login-page/")
 def add_event(request):
-    form = EventForm(request.POST)
+   
     if request.method == 'POST':
+        form = EventForm(request.POST)
         if form.is_valid():
             event = form.save(commit=False)
             event.user = request.user
             event.save()
             return redirect('view-page')
-        else:
-            form = EventForm()
-            return redirect('add-page')
+    else:
+        form = EventForm()
     
     context = {'form':form}
     return render(request,'event_manager_app/add_event_page.html',context)
 
+@login_required(login_url="/login-page/")
 def view_event(request):
 
     event = Event.objects.filter(user = request.user)
     context = {'event':event}
     return render(request,'event_manager_app/view_event.html',context)
 
+@login_required(login_url="/login-page/")
 def update_event(request,id):
-    event = get_object_or_404(Event, id  = id)
+    event = get_object_or_404(Event, id  = id,user = request.user)
 
     if request.method == 'POST':
         form = EventForm(request.POST, instance=event)
@@ -51,9 +54,9 @@ def update_event(request,id):
     context = {'form':form}
     return render(request,'event_manager_app/update_event.html',context)
             
-
+@login_required(login_url="/login-page/")
 def delete_event(request,id):
-    event = Event.objects.get(id = id)
+    event = get_object_or_404(Event,id=id,user = request.user)
     event.delete()
     return redirect('view-page')
 
@@ -69,6 +72,7 @@ def register_view(request):
             return redirect('login_page')
     else:
         form = RegistrationForm()
+
 
     return render(request,'event_manager_app/register_to_event.html',{'form':form})
 
@@ -92,6 +96,7 @@ def login_view(request):
     
     return render(request,'event_manager_app/login_to_event.html')
 
+@login_required(login_url="/login-page/")
 def logout_view(request):
-    login(request)
+    logout(request)
     return redirect('intro-page')

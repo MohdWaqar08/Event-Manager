@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add your events</title>
+</head>
+<body>
+    
+    <h2>Create an Event</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Event</button>
+
+        <a href="/view-page/">See your events</a>
+    </form>
+
+    <a href="/">Introduction Page</a>
+
+</body>
+</html>

@@ -16,7 +16,7 @@ class RegistrationForm(UserCreationForm):
     last_name = forms.CharField(required=True, label='Last Name')
 
     password1 = forms.CharField(widget=forms.PasswordInput, label='Password')
-    password2 = forms.CharField(widget=forms.PasswordInput, label='Password')
+    password2 = forms.CharField(widget=forms.PasswordInput, label='Re-Password')
     class Meta:
 
         model = User
